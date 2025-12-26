@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Jogo da Adivinhação</title>
+</head>
+<body>
+  <h1>Bem-vindo ao Jogo de Adivinhação!</h1>
+  <p>Digite um número de 1 a 100:</p>
+  <input type="number" id="chute" />
+  <button onclick="verificarChute()">Testar</button>
+  <p id="resultado"></p>
+  <p id="tentativas"></p>
+
+  <script>
+    let numeroSorteado = Math.floor(Math.random() * 100) + 1;
+    let tentativasRestantes = 5;
+
+    document.getElementById("tentativas").textContent =
+      "Tentativas restantes: " + tentativasRestantes;
+
+    function verificarChute() {
+      let chute = Number(document.getElementById("chute").value);
+      let mensagem = "";
+
+      if (tentativasRestantes > 0) {
+        if (chute === numeroSorteado) {
+          mensagem = "Parabéns! Você acertou!";
+          tentativasRestantes = 0;
+        } else if (chute > numeroSorteado) {
+          mensagem = "Errou! O número é menor.";
+          tentativasRestantes--;
+        } else {
+          mensagem = "Errou! O número é maior.";
+          tentativasRestantes--;
+        }
+      }
+
+      if (tentativasRestantes === 0 && chute !== numeroSorteado) {
+        mensagem = "Suas tentativas acabaram. O número era " + numeroSorteado + ".";
+      }
+
+      document.getElementById("resultado").textContent = mensagem;
+      document.getElementById("tentativas").textContent =
+        "Tentativas restantes: " + tentativasRestantes;
+    }
+  </script>
+</body>
+</html>
