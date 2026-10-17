@@ -1,48 +1,41 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
-  <title>Jogo da Adivinhação</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteio 🎉</title>
+    <link rel="stylesheet" href="Sorteio.css">
 </head>
 <body>
-  <h1>Bem-vindo ao Jogo de Adivinhação!</h1>
-  <p>Digite um número de 1 a 100:</p>
-  <input type="number" id="chute" />
-  <button onclick="verificarChute()">Testar</button>
-  <p id="resultado"></p>
-  <p id="tentativas"></p>
+    <div class="header">
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Sorteio.html">Sorteio</a></li>
+                <li><a href="Calculadora.html">Calculadora</a></li>
+                <li><a href="Conversor.html">Conversor</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div class="container">
+        <h1>🎰 Sorteio</h1>
 
-  <script>
-    let numeroSorteado = Math.floor(Math.random() * 100) + 1;
-    let tentativasRestantes = 5;
+        <div class="caixa">
+            <label for="quantos">Sortear de 1 até:</label>
+            <input type="number" id="quantos" value="100" min="2">
+            
+            <button id="btnSortear" type="button">Sortear! 🎲</button>
 
-    document.getElementById("tentativas").textContent =
-      "Tentativas restantes: " + tentativasRestantes;
+            <div id="resultado" class="resultado" aria-live="polite">
+                O número vai aparecer aqui!
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>&copy; 2024 Sorteio App. Todos os direitos reservados.</p>
+        <p>Quem sabe se o próximo número será o seu!</p>
+    </div>
 
-    function verificarChute() {
-      let chute = Number(document.getElementById("chute").value);
-      let mensagem = "";
-
-      if (tentativasRestantes > 0) {
-        if (chute === numeroSorteado) {
-          mensagem = "Parabéns! Você acertou!";
-          tentativasRestantes = 0;
-        } else if (chute > numeroSorteado) {
-          mensagem = "Errou! O número é menor.";
-          tentativasRestantes--;
-        } else {
-          mensagem = "Errou! O número é maior.";
-          tentativasRestantes--;
-        }
-      }
-
-      if (tentativasRestantes === 0 && chute !== numeroSorteado) {
-        mensagem = "Suas tentativas acabaram. O número era " + numeroSorteado + ".";
-      }
-
-      document.getElementById("resultado").textContent = mensagem;
-      document.getElementById("tentativas").textContent =
-        "Tentativas restantes: " + tentativasRestantes;
-    }
-  </script>
+    <script src="Sorteio.js"></script>
 </body>
 </html>

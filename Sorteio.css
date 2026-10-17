@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f4f8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #2d3748;
+}
+
+.header {
+    background: linear-gradient(135deg, #2d3748, #4a5568);
+    padding: 1rem 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.header nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    list-style: none;
+    flex-wrap: wrap;
+}
+
+.header nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+}
+
+.header nav a:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+h1 {
+    text-align: center;
+    color: #2d3748;
+    margin-bottom: 1.5rem;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.caixa {
+    background: white;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+label {
+    display: block;
+    color: #4a5568;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 2px solid #dfe7f1;
+    border-radius: 10px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus {
+    border-color: #3182ce;
+    box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.15);
+}
+
+button {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, #3182ce, #2b6cb0);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 6px 14px rgba(49, 130, 206, 0.25);
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(49, 130, 206, 0.3);
+}
+
+.resultado {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background-color: #f7fafc;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.15rem;
+    color: #2d3748;
+    transition: all 0.3s ease;
+    min-height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.resultado.sorteado {
+    background-color: #ebf8ff;
+    border: 2px solid #3182ce;
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.footer {
+    background: #2d3748;
+    color: #e2e8f0;
+    text-align: center;
+    padding: 1.2rem 1rem;
+    font-size: 0.95rem;
+}
+
+.footer p {
+    margin: 0.3rem 0;
+}

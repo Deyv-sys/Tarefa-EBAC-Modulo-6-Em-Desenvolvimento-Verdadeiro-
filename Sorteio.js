@@ -1,24 +1,22 @@
-let numeroSorteado = Math.floor(Math.random() * 100) + 1;
-let tentativas = 5; // Número de tentativas permitidas
+const btnSortear = document.getElementById('btnSortear');
+const campoQuantos = document.getElementById('quantos');
+const resultado = document.getElementById('resultado');
 
-function verificarChute() {
-    let chute = Number(document.getElementById("chute").value);
-    let mensagem = "";
-    
-    if (tentativas > 0) {
-        if (chute === numeroSorteado(22)) {
-            mensagem = "Parabéns! Você acertou!";
-        } else if (chute > numeroSorteado) {
-            mensagem = "Errou! O número é menor!";
-            tentativas--;
-        } else {
-            mensagem = "Errou! O número é maior!";
-            tentativas--;
-        }
-        mensagem += " Tentativas restantes: " + tentativas;
-    } else {
-        mensagem = "Suas tentativas acabaram. O número era " +numeroSorteado+ ".";
+btnSortear.addEventListener('click', function() {
+    const maximo = Number.parseInt(campoQuantos.value, 10);
+
+    if (!Number.isInteger(maximo) || maximo < 2) {
+        resultado.textContent = '⚠️ Digite um número válido (maior que 1)!';
+        resultado.classList.remove('sorteado');
+        return;
     }
 
-    document.getElementById("resultado").textContent = mensagem;
-}
+    resultado.textContent = 'Sorteando... 🎲';
+    resultado.classList.remove('sorteado');
+
+    setTimeout(function() {
+        const numeroSorteado = Math.floor(Math.random() * maximo) + 1;
+        resultado.textContent = `🎉 O número sorteado é: ${numeroSorteado}!`;
+        resultado.classList.add('sorteado');
+    }, 800);
+});
